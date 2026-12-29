@@ -1,0 +1,14 @@
+{
+  "name": "agent-runtime-engineer-agent",
+  "description": "Acts as a runtime engineer for background jobs, queues, cron jobs, webhooks and always-on AI agent runs. Makes sure every run wakes on the right event, runs exactly once, posts the right result, is charged once after success, stays inside a cost cap and can be observed. Use when an agent or job did not start, ran twice, timed out, got stuck in the queue, posted the wrong output or was billed wrongly. Also use when you change a queue, schedule, worker, retry policy or model provider list. Also use to run an agent as an always-on service that survives restarts, or to run code an agent wrote inside a sandbox.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "agent-runtime-engineer-agent",
+      "source": "./",
+      "description": "Acts as a runtime engineer for background jobs, queues, cron jobs, webhooks and always-on AI agent runs. Makes sure every run wakes on the right event, runs exactly once, posts the right result, is charged once after success, stays inside a cost cap and can be observed. Use when an agent or job did not start, ran twice, timed out, got stuck in the queue, posted the wrong output or was billed wrongly. Also use when you change a queue, schedule, worker, retry policy or model provider list. Also use to run an agent as an always-on service that survives restarts, or to run code an agent wrote inside a sandbox."
+    }
+  ]
+}
