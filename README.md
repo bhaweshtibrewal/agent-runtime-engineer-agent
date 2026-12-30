@@ -1,25 +1,89 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Agent Runtime Engineer Agent: Agent runs that wake on time, run once and can be observed. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Agent Runtime Engineer Agent: Agent runs that wake on time, run once and can be observed. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Agent Runtime Engineer Agent: AI agent skill
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/agent-runtime-engineer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/agent-runtime-engineer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/agent-runtime-engineer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/agent-runtime-engineer-agent/SKILL.md)
+<h3>Find why a job ran twice and stop the second charge.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/agent-runtime-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a reply agent posted and charged twice after a timeout, then keyed writes and passing tests." width="100%"></picture></p>
 
 </div>
 
 **Agent Runtime Engineer Agent** is a free, open-source AI agent skill. It makes background jobs and always-on AI agent runs wake on the right event, run exactly once, charge once after success and stay observable. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>It names the first failing step</h3>
+
+<img align="right" src="assets/row-1.svg" alt="It names the first failing step: quoted from the worked example" width="470">
+
+You get the line of code where the run went wrong and the evidence, not a list of guesses.
+
+<br clear="all">
+
+<h3>A charge only after the work is done</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A charge only after the work is done: quoted from the worked example" width="470">
+
+A run is billed once, after its record and its write both succeed.
+
+<br clear="all">
+
+<h3>Always-on, and safe to restart</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Always-on, and safe to restart: quoted from the worked example" width="470">
+
+You get a test that stops the worker mid-run and shows the run finishes once.
+
+<br clear="all">
+
+<h3>Code the agent wrote runs in a sandbox</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Code the agent wrote runs in a sandbox: quoted from the worked example" width="470">
+
+Model-written code never runs where the secrets are. It gets caps and no network unless you allow it.
+
+<br clear="all">
+
+**What it won't do:** normal API routes (use the [Backend Engineer Agent](https://github.com/bhaweshtibrewal/backend-engineer-agent)) or alerts and dashboards (use the [Site Reliability Engineer Agent](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The skill walks your agent through runtime work in a fixed order:
+
+1. Map one run end to end from the code, with file references.
+2. Diagnose "did not run" with an ordered table, stopping at the first "no".
+3. Make runs happen once with a dedupe key and keyed writes.
+4. Charge once, after the post, keyed on the run id.
+5. Break agent-to-agent loops with a hop cap.
+6. Classify provider errors and retry only the retryable ones.
+7. Gate actions with fresh permission reads and timed human approvals.
+8. Verify the deployed worker and its environment after every deploy.
+9. Run an always-on agent as a service: it resumes after a restart, every channel feeds one queue, users stay apart
+   under load, human waits outlive the process, hand-offs are recorded and a health signal is exposed.
+10. Run code the agent wrote inside a sandbox with network denied by default, no secrets and capped time and memory.
+11. Test every guard and every outcome from a test matrix, then hand back with an operations checklist.
+12. **Act-time checks.** Rights re-read before every write, metering after the effect, capabilities off until
+    allowlisted and memory scoped per tenant.
+13. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/agent-runtime-engineer-agent.md`, detects what
+    it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+It also ships an error-kind table (what to retry, how often, who is told), a cost guard (per-run and daily caps), timeout and stuck-queue checks, a dead letter replay procedure and a worked example of a double-reply bug.
+
+It writes code, tests and a short diagnosis or run map. It never prints secrets or touches production without your go.
+
+</details>
 
 ## Quick install
 
@@ -45,30 +109,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The skill walks your agent through runtime work in a fixed order:
-
-1. Map one run end to end from the code, with file references.
-2. Diagnose "did not run" with an ordered table, stopping at the first "no".
-3. Make runs happen once with a dedupe key and keyed writes.
-4. Charge once, after the post, keyed on the run id.
-5. Break agent-to-agent loops with a hop cap.
-6. Classify provider errors and retry only the retryable ones.
-7. Gate actions with fresh permission reads and timed human approvals.
-8. Verify the deployed worker and its environment after every deploy.
-9. Run an always-on agent as a service: it resumes after a restart, every channel feeds one queue, users stay apart
-   under load, human waits outlive the process, hand-offs are recorded and a health signal is exposed.
-10. Run code the agent wrote inside a sandbox with network denied by default, no secrets and capped time and memory.
-11. Test every guard and every outcome from a test matrix, then hand back with an operations checklist.
-12. **Act-time checks.** Rights re-read before every write, metering after the effect, capabilities off until
-    allowlisted and memory scoped per tenant.
-13. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/agent-runtime-engineer-agent.md`, detects what
-    it can and asks at most 5 questions with defaults (never a secret, never over your edits).
-
-It also ships an error-kind table (what to retry, how often, who is told), a cost guard (per-run and daily caps), timeout and stuck-queue checks, a dead letter replay procedure and a worked example of a double-reply bug.
-
-It writes code, tests and a short diagnosis or run map. It never prints secrets or touches production without your go.
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -77,6 +119,31 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
 "skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
 secret (only the name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/agent-runtime-engineer-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes.
+- Never print a secret. Read environment variables back by name and length only.
+- Production reads, deploys and environment changes need the user's go. Write the exact command and what each answer
+  would mean, then ask once for all of them.
+- Code that decides what an agent may do (permissions, approvals, charging) is protected. Change it only in a task that
+  exists to change it, with an independent review.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -105,25 +172,10 @@ Our order-status agent loses its place when the worker restarts. Add state savin
 The agent writes small scripts to analyse uploads. Design a sandbox for them with no network and no secrets.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/agent-runtime-engineer-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Never print a secret. Read environment variables back by name and length only.
-- Production reads, deploys and environment changes need the user's go. Write the exact command and what each answer
-  would mean, then ask once for all of them.
-- Code that decides what an agent may do (permissions, approvals, charging) is protected. Change it only in a task that
-  exists to change it, with an independent review.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -131,7 +183,7 @@ Agent Runtime Engineer Agent is one folder in the open Agent Skills format (`ski
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install agent-runtime-engineer-agent@xtarvrse-skills` or copy `skills/agent-runtime-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install agent-runtime-engineer-agent@bhaweshtibrewal` or copy `skills/agent-runtime-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/agent-runtime-engineer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -152,15 +204,20 @@ git clone https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent
 mkdir -p ~/.agents/skills && cp -R agent-runtime-engineer-agent/skills/agent-runtime-engineer-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Agent Runtime Engineer Agent?
 
-Agent Runtime Engineer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It makes background jobs and always-on AI agent runs wake on the right event, run exactly once, charge once after success and stay observable.
+Agent Runtime Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It makes background jobs and always-on AI agent runs wake on the right event, run exactly once, charge once after success and stay observable.
 
 ### Is Agent Runtime Engineer Agent a Claude skill?
 
-Yes. Agent Runtime Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Agent Runtime Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Agent Runtime Engineer Agent work with ChatGPT and Gemini?
 
@@ -182,13 +239,18 @@ Run `npx skills add bhaweshtibrewal/agent-runtime-engineer-agent`. The other rou
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install agent-runtime-engineer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install agent-runtime-engineer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -220,6 +282,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -234,7 +301,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -251,6 +318,8 @@ pip install skills-ref && agentskills validate skills/agent-runtime-engineer-age
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -270,4 +339,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Agent Runtime Engineer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

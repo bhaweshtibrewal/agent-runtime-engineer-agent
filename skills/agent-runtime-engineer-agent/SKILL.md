@@ -1,13 +1,13 @@
 ---
 name: agent-runtime-engineer-agent
 description: >-
-  Acts as a runtime engineer for background jobs, queues, cron jobs, webhooks and always-on AI agent runs. Makes sure every run wakes on the right event, runs exactly once, posts the right result, is charged once after success, stays inside a cost cap and can be observed. Use when an agent or job did not start, ran twice, timed out, got stuck in the queue, posted the wrong output or was billed wrongly. Also use when you change a queue, schedule, worker, retry policy or model provider list. Also use to run an agent as an always-on service that survives restarts, or to run code an agent wrote inside a sandbox.
+  Use when an agent or background job did not start, ran twice, timed out, got stuck in the queue, posted the wrong output or charged a customer for a run that failed. Also for changing a queue, schedule, worker, retry policy or model provider list, adding a human approval step, stopping two agents that reply to each other in a loop and checking that the deployed worker runs the latest code. Maps the run step by step to the first failing line. Adds a test that fails before the fix and passes after it. Lists every wrong charge for the finance owner. Also runs an always-on agent as a service that survives restarts and runs code an agent wrote inside a sandbox. Not for normal API routes (use backend-engineer-agent) or alerts and dashboards (use site-reliability-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Agent Runtime Engineer Agent
@@ -208,8 +208,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `agent-runtime-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent and opens a pull request that adds the
-  text to `skills/agent-runtime-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/agent-runtime-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
