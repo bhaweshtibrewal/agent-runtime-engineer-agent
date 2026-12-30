@@ -1,5 +1,5 @@
 {
-  "description": "Agent Runtime Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It makes background jobs, queues, cron jobs, webhooks and always-on AI agent runs wake on the right event, run exactly once, post the right result and stay observable. Free under Apache-2.0.",
+  "description": "Agent Runtime Engineer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It makes background jobs, queues, cron jobs, webhooks and always-on AI agent runs wake on the right event, run exactly once, post the right result and stay observable. Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "agent-runtime",
@@ -14,7 +14,7 @@
     "agent-skills",
     "claude-skills",
     "claude-code-skill",
-    "agents-md",
+    "open-source",
     "codex-skills",
     "chatgpt-skills",
     "gemini-skills",
