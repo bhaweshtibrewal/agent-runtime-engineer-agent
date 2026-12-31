@@ -23,25 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-**Your job charges a customer. The answer gets lost and the queue starts the job again. Does the customer pay twice?** Do not
-guess. The kill test plays the outside services on your own machine, cuts your worker off at every call and counts:
-
-```text
-$ python3 scripts/kill_test.py --worker "python3 scripts/naive_worker.py" --no-key /messages
-Undisturbed: /charges x1, /messages x1
-  before write 1 /messages      ok
-  after  write 1 /messages      DOUBLE /messages x2 (should be 1)
-  lost   write 1 /messages      DOUBLE /messages x2 (should be 1)
-  before write 2 /charges       DOUBLE /messages x2 (should be 1)
-  after  write 2 /charges       DOUBLE /charges x2 (should be 1); DOUBLE /messages x2 (should be 1)
-  lost   write 2 /charges       DOUBLE /charges x2 (should be 1); DOUBLE /messages x2 (should be 1)
-6 cuts, 5 went wrong.
-```
-
-It works with a worker in any language, as long as the service address comes from an environment variable. `once_worker.py`
-beside it passes all six. It does not see writes to your own database or two workers on one job at once. Run it inside
-`skills/agent-runtime-engineer-agent/`, with test keys only.
-
 <h3>It names the first failing step</h3>
 
 <img align="right" src="assets/row-1.svg" alt="It names the first failing step: quoted from the worked example" width="470">
@@ -78,6 +59,25 @@ Model-written code never runs where the secrets are. It gets caps and no network
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**Your job charges a customer. The answer gets lost and the queue starts the job again. Does the customer pay twice?** Do not
+guess. The kill test plays the outside services on your own machine, cuts your worker off at every call and counts:
+
+```text
+$ python3 scripts/kill_test.py --worker "python3 scripts/naive_worker.py" --no-key /messages
+Undisturbed: /charges x1, /messages x1
+  before write 1 /messages      ok
+  after  write 1 /messages      DOUBLE /messages x2 (should be 1)
+  lost   write 1 /messages      DOUBLE /messages x2 (should be 1)
+  before write 2 /charges       DOUBLE /messages x2 (should be 1)
+  after  write 2 /charges       DOUBLE /charges x2 (should be 1); DOUBLE /messages x2 (should be 1)
+  lost   write 2 /charges       DOUBLE /charges x2 (should be 1); DOUBLE /messages x2 (should be 1)
+6 cuts, 5 went wrong.
+```
+
+It works with a worker in any language, as long as the service address comes from an environment variable. `once_worker.py`
+beside it passes all six. It does not see writes to your own database or two workers on one job at once. Run it inside
+`skills/agent-runtime-engineer-agent/`, with test keys only.
 
 1. **Kill test.** Cuts a worker off before, after and during every outside write and counts doubles and losses.
 2. **A worker that passes it.** About 60 lines of Python with SQLite, to copy the shape from.
