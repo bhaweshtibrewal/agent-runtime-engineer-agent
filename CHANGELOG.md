@@ -2,6 +2,12 @@
 
 All notable changes to Agent Runtime Engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Agent Runtime Engineer: build AI agents that survive a crash". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `scripts/kill_test.py` cuts a worker off before, after and during every outside write and counts what happened twice or never. It plays the services on your own machine and works with a worker in any language. Tests included.

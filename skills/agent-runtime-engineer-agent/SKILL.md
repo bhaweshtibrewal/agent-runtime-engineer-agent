@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Agent Runtime Engineer Agent
