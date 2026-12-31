@@ -2,6 +2,14 @@
 
 All notable changes to Agent Runtime Engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/kill_test.py` cuts a worker off before, after and during every outside write and counts what happened twice or never. It plays the services on your own machine and works with a worker in any language. Tests included.
+- New: `scripts/once_worker.py` passes every cut. `scripts/naive_worker.py` shows what goes wrong without it.
+- New: `references/who-accepts-a-key.md`: which services accept a repeat key, for how long and what to do where there is none. Read on 31 December 2026.
+- Changed: a founder alone is the default. `SKILL.md` is shorter and gives a first result before it asks anything.
+- Removed: notes on graphics card runs that had no place here.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

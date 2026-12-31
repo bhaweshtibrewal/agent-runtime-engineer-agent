@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/agent-runtime-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/agent-runtime-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Agent Runtime Engineer Agent** is a free, open-source AI agent skill. It makes background jobs and always-on AI agent runs wake on the right event, run exactly once, charge once after success and stay observable. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**Your job charges a customer. The answer gets lost and the queue starts the job again. Does the customer pay twice?** Do not
+guess. The kill test plays the outside services on your own machine, cuts your worker off at every call and counts:
+
+```text
+$ python3 scripts/kill_test.py --worker "python3 scripts/naive_worker.py" --no-key /messages
+Undisturbed: /charges x1, /messages x1
+  before write 1 /messages      ok
+  after  write 1 /messages      DOUBLE /messages x2 (should be 1)
+  lost   write 1 /messages      DOUBLE /messages x2 (should be 1)
+  before write 2 /charges       DOUBLE /messages x2 (should be 1)
+  after  write 2 /charges       DOUBLE /charges x2 (should be 1); DOUBLE /messages x2 (should be 1)
+  lost   write 2 /charges       DOUBLE /charges x2 (should be 1); DOUBLE /messages x2 (should be 1)
+6 cuts, 5 went wrong.
+```
+
+It works with a worker in any language, as long as the service address comes from an environment variable. `once_worker.py`
+beside it passes all six. It does not see writes to your own database or two workers on one job at once. Run it inside
+`skills/agent-runtime-engineer-agent/`, with test keys only.
 
 <h3>It names the first failing step</h3>
 
@@ -60,28 +79,17 @@ Model-written code never runs where the secrets are. It gets caps and no network
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill walks your agent through runtime work in a fixed order:
+1. **Kill test.** Cuts a worker off before, after and during every outside write and counts doubles and losses.
+2. **A worker that passes it.** About 60 lines of Python with SQLite, to copy the shape from.
+3. **Who accepts a repeat key.** Stripe, PayPal, Adyen, Resend and others: where the key goes, how long it is remembered and
+   what to do with services that take none. Sources read on 31 December 2026.
+4. **"It did not run".** An ordered table that stops at the first "no", with the evidence for each step.
+5. **Loops, retries and caps.** What to retry, when to stop and how two agents stop answering each other.
+6. **Human approval.** A wait that survives a restart and is declined when it lapses.
+7. **Always-on agents.** Restarts, one queue for all channels and users kept apart.
+8. **Sandbox rules** for code an agent wrote: no network by default, no secrets, capped time and memory.
 
-1. Map one run end to end from the code, with file references.
-2. Diagnose "did not run" with an ordered table, stopping at the first "no".
-3. Make runs happen once with a dedupe key and keyed writes.
-4. Charge once, after the post, keyed on the run id.
-5. Break agent-to-agent loops with a hop cap.
-6. Classify provider errors and retry only the retryable ones.
-7. Gate actions with fresh permission reads and timed human approvals.
-8. Verify the deployed worker and its environment after every deploy.
-9. Run an always-on agent as a service: it resumes after a restart, every channel feeds one queue, users stay apart
-   under load, human waits outlive the process, hand-offs are recorded and a health signal is exposed.
-10. Run code the agent wrote inside a sandbox with network denied by default, no secrets and capped time and memory.
-11. Test every guard and every outcome from a test matrix, then hand back with an operations checklist.
-12. **Act-time checks.** Rights re-read before every write, metering after the effect, capabilities off until
-    allowlisted and memory scoped per tenant.
-13. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/agent-runtime-engineer-agent.md`, detects what
-    it can and asks at most 5 questions with defaults (never a secret, never over your edits).
-
-It also ships an error-kind table (what to retry, how often, who is told), a cost guard (per-run and daily caps), timeout and stuck-queue checks, a dead letter replay procedure and a worked example of a double-reply bug.
-
-It writes code, tests and a short diagnosis or run map. It never prints secrets or touches production without your go.
+It writes code, tests and a short diagnosis. It never prints secrets or touches production without your go.
 
 </details>
 
@@ -114,31 +122,26 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/agent-runtime-engineer-agent.md` (this role's answers). If they are missing it detects what it can from your
-project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
-"skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
-secret (only the name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you paste or point at, before any question. Then the skill reads `.crew/profile.md` (shared
+by every crew member) and `.crew/agent-runtime-engineer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to
+save the answers: where agent rights are read, where the off switch lives and the cost limit of a paid run. Skip any question, or say "reconfigure" later. No secrets are
+stored, only environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/agent-runtime-engineer-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/agent-runtime-engineer-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and three small Python scripts (standard library, nothing leaves your machine): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Never print a secret. Read environment variables back by name and length only.
-- Production reads, deploys and environment changes need the user's go. Write the exact command and what each answer
-  would mean, then ask once for all of them.
-- Code that decides what an agent may do (permissions, approvals, charging) is protected. Change it only in a task that
-  exists to change it, with an independent review.
+- Never invent facts, numbers or quotes. No answer from a service is "unknown", never "failed".
+- A key comes from the event and the step, never from the attempt.
+- Charge only after the result is written, keyed on the run id. An empty or failed run is never charged.
+- Permission, approval and charging code changes only in a task made for it, with one independent look.
 
 </details>
 
@@ -291,10 +294,9 @@ Installer commands change between versions. If one fails, check it against your 
 
 ```text
 skills/agent-runtime-engineer-agent/SKILL.md          the workflow (Agent Skills format)
-skills/agent-runtime-engineer-agent/references/diagnose-table.md   reference
-skills/agent-runtime-engineer-agent/references/operations-checklist.md   reference
-skills/agent-runtime-engineer-agent/references/run-lifecycle.md   reference
-skills/agent-runtime-engineer-agent/references/act-time-checks.md   reference
+skills/agent-runtime-engineer-agent/references/       tables, templates and the worked example
+skills/agent-runtime-engineer-agent/scripts/          the scripts the skill runs
+tests/                            plain-assert tests (python3 tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
@@ -313,6 +315,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, on 127.0.0.1
 pip install skills-ref && agentskills validate skills/agent-runtime-engineer-agent   # the skills-ref package installs agentskills
 ```
 
