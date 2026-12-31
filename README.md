@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Agent Runtime Engineer Agent: Agent runs that wake on time, run once and can be observed. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Agent Runtime Engineer Agent: Find out if a restart makes your customer pay twice, before it happens. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Agent Runtime Engineer Agent: AI agent skill
 
-<h3>Find why a job ran twice and stop the second charge.</h3>
+<h3>Find out if a restart makes your customer pay twice, before it happens.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a reply agent posted and charged twice after a timeout, then keyed writes and passing tests." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a job cut off at six places charges or writes twice at five of them, and the repaired one at none." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>It names the first failing step</h3>
+<h3>Which services stop a repeat</h3>
 
-<img align="right" src="assets/row-1.svg" alt="It names the first failing step: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Which services stop a repeat: quoted from the worked example" width="470">
 
-You get the line of code where the run went wrong and the evidence, not a list of guesses.
+A table says who accepts a repeat key, for how long and what to do where there is none.
 
 <br clear="all">
 
-<h3>A charge only after the work is done</h3>
+<h3>It names the first failing step</h3>
 
-<img align="right" src="assets/row-2.svg" alt="A charge only after the work is done: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="It names the first failing step: quoted from the worked example" width="470">
 
-A run is billed once, after its record and its write both succeed.
+You get the line of code where the run went wrong and the evidence, not a list of guesses.
 
 <br clear="all">
 

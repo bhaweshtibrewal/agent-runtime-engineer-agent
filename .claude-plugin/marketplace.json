@@ -8,7 +8,7 @@
     {
       "name": "agent-runtime-engineer-agent",
       "source": "./",
-      "description": "Use when an agent or background job did not start, ran twice, timed out, got stuck in the queue, posted the wrong output or charged a customer for a run that failed. Also for changing a queue, schedule, worker, retry policy or model provider list, adding a human approval step, stopping two agents that reply to each other in a loop and checking that the deployed worker runs the latest code. Maps the run step by step to the first failing line. Adds a test that fails before the fix and passes after it. Lists every wrong charge for the finance owner. Also runs an always-on agent as a service that survives restarts and runs code an agent wrote inside a sandbox. Not for normal API routes (use backend-engineer-agent) or alerts and dashboards (use site-reliability-engineer-agent)."
+      "description": "Use when an agent or background job did not start, ran twice, timed out, got stuck in the queue, posted the wrong output or charged a customer for a run that failed. Also for changing a queue, schedule, worker, retry policy or model provider list, adding a human approval step, stopping two agents that reply to each other in a loop and checking that the deployed worker runs the latest code. Has a kill test that cuts your worker off at every outside call and counts what was posted and charged twice, plus a table of which services accept a repeat key and for how long. Also runs an always-on agent as a service that survives restarts and runs code an agent wrote inside a sandbox. Not for normal API routes (use backend-engineer-agent) or alerts and dashboards (use site-reliability-engineer-agent)."
     }
   ]
 }
