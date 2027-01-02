@@ -2,15 +2,15 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 type: software
 title: "Agent Runtime Engineer Agent"
-abstract: "Agent Runtime Engineer Agent: AI agent runtime engineer. It makes background jobs and always-on AI agent runs wake on the right event, run exactly once, charge once after success and stay observable. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+abstract: "Agent Runtime Engineer Agent: AI agent runtime engineer. It makes background jobs and always-on AI agent runs wake on the right event, run exactly once, charge once after success and stay observable. Works in any AI assistant or agent that loads Agent Skills or reads AGENTS.md. Free and open source under Apache-2.0."
 authors:
   - given-names: "Bhawesh"
     family-names: "Tibrewal"
 repository-code: "https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.5.1"
-date-released: 2027-01-01
+version: "0.5.2"
+date-released: 2027-01-02
 keywords:
   - "AI agent runtime engineer"
   - "background jobs"
@@ -18,12 +18,7 @@ keywords:
   - "idempotent jobs"
   - "agent observability"
   - "event-driven agents"
-  - "Claude Code skill for background jobs"
+  - "AI agent skill for background jobs"
   - "AI agent skill"
   - "Agent Skills format"
-  - "Claude skill"
-  - "Claude Code skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"
